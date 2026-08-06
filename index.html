@@ -2,902 +2,471 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
-<meta name="description" content="Energieberater-Tool für Deutschland – Partnerfirmen, Energielieferanten und Kostenersparnis pro Postleitzahl finden.">
-<title>ENERGIEBERATER · PLZ-Partner-Finder</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extra7 — Wissenschaft, Poesie und menschliche Höchstleistung</title>
+<meta name="description" content="Extra7 ist eine Community von Synthesizern. Monatliche Tiefenanalysen, Carl Sagan Mode System Prompt und Hypnose-Protokolle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:     #06080a;
-  --bg2:    #0c0f14;
-  --bg3:    #13171e;
-  --border: #1c2230;
-  --green:  #00e676;
-  --green-glow: rgba(0,230,118,0.08);
-  --yellow: #ffd600;
-  --red:    #ff3d57;
-  --blue:   #2979ff;
-  --orange: #ff9800;
-  --text:   #dce4ef;
-  --muted:  #4a5568;
-  --mono:   'JetBrains Mono', monospace;
-  --sans:   'Outfit', system-ui, sans-serif;
+:root{
+  /* Palette abgeleitet aus realen Emissionslinien */
+  --plate:      #12102a;   /* Nachthimmel / Fotoplatte */
+  --plate-deep: #0a0918;
+  --plate-lift: #1c1940;
+  --h-alpha:    #d0455f;   /* 656.3 nm Wasserstoff */
+  --sodium:     #e8a63d;   /* 589.0 nm Natrium */
+  --h-beta:     #63c6c0;   /* 486.1 nm Wasserstoff */
+  --calcium:    #8f8fd6;   /* 393.4 nm Calcium */
+  --paper:      #e6e8f2;
+  --paper-dim:  #9a9ab8;
+
+  --f-display: 'Jost', system-ui, sans-serif;
+  --f-body:    'Newsreader', Georgia, serif;
+  --f-data:    'IBM Plex Mono', ui-monospace, monospace;
+
+  --wrap: 1080px;
+  --gutter: clamp(20px, 5vw, 56px);
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;min-height:100vh;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--plate);
+  color:var(--paper);
+  font-family:var(--f-body);
+  font-size:clamp(16px,1.05vw,18px);
+  line-height:1.65;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;}
+:focus-visible{outline:2px solid var(--sodium);outline-offset:3px;}
 
-/* ── HERO ── */
-.hero {
-  position: relative;
-  padding: 60px 20px 50px;
-  text-align: center;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -120px; left: 50%; transform: translateX(-50%);
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(0,230,118,0.07) 0%, transparent 70%);
-  pointer-events: none;
-}
-.hero-badge {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 3px;
-  color: var(--green);
-  background: var(--green-glow);
-  border: 1px solid rgba(0,230,118,0.2);
-  padding: 5px 14px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-.hero h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 800;
-  letter-spacing: -1px;
-  line-height: 1.15;
-  margin-bottom: 14px;
-}
-.hero h1 span { color: var(--green); }
-.hero p {
-  font-size: 1.05rem;
-  color: var(--muted);
-  max-width: 520px;
-  margin: 0 auto 30px;
-  line-height: 1.6;
-  font-weight: 300;
-}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter);}
 
-/* ── NAV ── */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(6,8,10,0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 20px;
+/* ---------- Kopfzeile ---------- */
+.masthead{
+  position:relative;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding-block:22px;
 }
-.nav-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 52px;
+.wordmark{
+  font-family:var(--f-display);font-weight:500;font-size:19px;
+  letter-spacing:.34em;text-transform:uppercase;text-decoration:none;
 }
-.logo {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--green);
-  letter-spacing: 2px;
-  white-space: nowrap;
+.wordmark span{color:var(--sodium);}
+.langswitch{display:flex;gap:2px;font-family:var(--f-data);font-size:11px;}
+.langswitch button{
+  background:none;border:1px solid rgba(230,232,242,.18);
+  color:var(--paper-dim);padding:5px 10px;cursor:pointer;
+  letter-spacing:.12em;transition:color .3s,border-color .3s;
 }
-.logo span { color: var(--muted); }
-.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-.tab {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  padding: 5px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: all .18s;
+.langswitch button[aria-pressed="true"]{color:var(--plate);background:var(--paper);border-color:var(--paper);}
+
+/* ---------- Spektrum: Signature-Element ---------- */
+.spectrum{
+  position:relative;height:var(--sp-h,86px);width:100%;
+  background:linear-gradient(90deg,
+    #2b1a52 0%, #35339b 14%, #2f7fbf 28%,
+    #43b39a 42%, #b7c34a 56%, #e8a63d 70%,
+    #d4623f 84%, #a8283f 100%);
+  filter:saturate(.86);
 }
-.tab.active, .tab:hover {
-  background: var(--green-glow);
-  border-color: var(--green);
-  color: var(--green);
+.spectrum::after{ /* Instrumenten-Rasterung */
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,
+    rgba(10,9,24,.42) 0 1px, transparent 1px 4px);
+  mix-blend-mode:multiply;
+}
+.spectrum::before{ /* Vignette an den Rändern der Platte */
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,var(--plate) 0%,transparent 9%,transparent 91%,var(--plate) 100%);
+}
+.absorb{
+  position:absolute;top:0;bottom:0;width:var(--w,3px);
+  background:var(--plate-deep);z-index:3;
+  transform:scaleY(0);transform-origin:center;
+  animation:settle 1.9s cubic-bezier(.16,.84,.3,1) forwards;
+  animation-delay:var(--d,0s);
+}
+@keyframes settle{to{transform:scaleY(1);}}
+
+.spectrum-shell{position:relative;}
+.readout{
+  position:relative;display:flex;justify-content:space-between;
+  font-family:var(--f-data);font-size:10.5px;letter-spacing:.16em;
+  color:var(--paper-dim);padding-top:9px;text-transform:uppercase;
 }
 
-/* ── MAIN ── */
-.main { max-width: 960px; margin: 0 auto; padding: 20px; }
+/* ---------- Hero ---------- */
+.hero{position:relative;padding-block:clamp(48px,7vw,86px) clamp(56px,8vw,104px);}
+.hero::before{ /* langsamer Theta-Atem, kein Flackern */
+  content:"";position:absolute;z-index:0;
+  width:min(150vw,1500px);aspect-ratio:1;
+  left:50%;top:-42%;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(99,198,192,.10) 0%,rgba(143,143,214,.05) 38%,transparent 68%);
+  animation:breathe 14s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes breathe{0%,100%{opacity:.55;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.07);}}
 
-/* ── SEARCH BAR ── */
-.search-panel {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 22px;
+.hero-inner{position:relative;z-index:1;max-width:22ch;}
+.eyebrow{
+  font-family:var(--f-data);font-size:11px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--h-beta);margin:0 0 26px;
 }
-.search-row {
-  display: flex;
-  gap: 10px;
-  align-items: stretch;
-  flex-wrap: wrap;
+h1{
+  font-family:var(--f-display);font-weight:300;
+  font-size:clamp(42px,7.4vw,86px);line-height:.98;
+  letter-spacing:-.028em;margin:0;
 }
-.plz-input {
-  flex: 1;
-  min-width: 140px;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  color: var(--green);
-  font-family: var(--mono);
-  font-size: 1.4rem;
-  font-weight: 700;
-  padding: 12px 16px;
-  border-radius: 8px;
-  outline: none;
-  letter-spacing: 6px;
-  text-align: center;
-  transition: border-color .18s;
+h1 em{font-style:normal;color:var(--sodium);}
+.hero-lede{
+  max-width:46ch;margin:30px 0 0;font-size:clamp(17px,1.5vw,21px);
+  line-height:1.6;color:#c9cbdd;
 }
-.plz-input::placeholder { color: #2a3040; letter-spacing: 2px; font-size: 1rem; }
-.plz-input:focus { border-color: var(--green); }
-.meta-col { display: flex; flex-direction: column; gap: 6px; }
-.meta-select, .meta-input {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  padding: 7px 10px;
-  border-radius: 6px;
-  outline: none;
-  appearance: none;
-  -webkit-appearance: none;
-}
-.meta-select:focus, .meta-input:focus { border-color: var(--green); }
-.search-btn {
-  background: var(--green);
-  color: #000;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 2px;
-  padding: 12px 28px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: opacity .15s, transform .1s;
-  white-space: nowrap;
-}
-.search-btn:hover { opacity: .88; }
-.search-btn:active { transform: scale(0.97); }
-.region-label {
-  margin-top: 10px;
-  font-family: var(--mono);
-  font-size: 0.73rem;
-  color: var(--muted);
-}
-.region-label b { color: var(--text); font-weight: 600; }
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:40px;position:relative;z-index:1;}
 
-/* ── SECTION TITLE ── */
-.sec-title {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 3px;
-  color: var(--muted);
-  margin-bottom: 12px;
-  text-transform: uppercase;
+.btn{
+  display:inline-block;font-family:var(--f-display);font-weight:500;
+  font-size:14px;letter-spacing:.15em;text-transform:uppercase;
+  padding:15px 34px;text-decoration:none;
+  background:var(--sodium);color:var(--plate-deep);
+  border:1px solid var(--sodium);
+  transition:background .35s ease,color .35s ease;
 }
+.btn:hover{background:transparent;color:var(--sodium);}
+.btn-quiet{
+  font-family:var(--f-data);font-size:12.5px;letter-spacing:.1em;
+  color:var(--paper-dim);text-decoration:none;
+  border-bottom:1px solid rgba(230,232,242,.22);padding-bottom:3px;
+  transition:color .3s,border-color .3s;
+}
+.btn-quiet:hover{color:var(--paper);border-color:var(--sodium);}
 
-/* ── PARTNER CARD (HAUPT) ── */
-.partner-main {
-  background: var(--bg2);
-  border: 1px solid var(--green);
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 22px;
-  box-shadow: 0 0 30px rgba(0,230,118,0.04);
-  transition: box-shadow .3s;
-}
-.partner-main:hover { box-shadow: 0 0 40px rgba(0,230,118,0.08); }
-.partner-name { font-size: 1.2rem; font-weight: 700; color: var(--green); margin-bottom: 4px; }
-.partner-tel { font-family: var(--mono); font-size: 0.82rem; margin-bottom: 2px; }
-.partner-email { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
-.partner-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.tag {
-  font-family: var(--mono);
-  font-size: 0.67rem;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: rgba(0,230,118,0.08);
-  color: var(--green);
-  border: 1px solid rgba(0,230,118,0.18);
-}
-.stars { color: var(--yellow); font-size: 1rem; }
-.badge-cert {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: rgba(0,230,118,0.12);
-  color: var(--green);
-  border: 1px solid rgba(0,230,118,0.2);
-  margin-top: 4px;
-}
+/* ---------- Abschnitte ---------- */
+.band{padding-block:clamp(64px,9vw,120px);}
+.band--lift{background:var(--plate-lift);}
+.rule{height:1px;background:rgba(230,232,242,.11);}
 
-/* ── GRID CARDS ── */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-  gap: 10px;
-  margin-bottom: 22px;
+.sec-label{
+  font-family:var(--f-data);font-size:11px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--paper-dim);
+  margin:0 0 34px;padding-bottom:12px;
+  border-bottom:1px solid rgba(230,232,242,.12);
 }
-.card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-  transition: border-color .18s, transform .15s;
-  cursor: default;
-  position: relative;
+h2{
+  font-family:var(--f-display);font-weight:300;
+  font-size:clamp(30px,4.1vw,52px);line-height:1.06;
+  letter-spacing:-.02em;margin:0 0 22px;max-width:19ch;
 }
-.card:hover { border-color: var(--blue); transform: translateY(-1px); }
-.card-name { font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
-.card-sub { font-family: var(--mono); font-size: 0.73rem; color: var(--muted); margin-bottom: 4px; }
-.card-accent { font-family: var(--mono); font-size: 0.72rem; color: var(--blue); margin-bottom: 4px; }
-.card-stars { font-family: var(--mono); font-size: 0.72rem; color: var(--yellow); }
+.body-col{max-width:60ch;}
+.body-col p{margin:0 0 20px;color:#c9cbdd;}
+.body-col p:last-child{margin-bottom:0;}
+strong{font-weight:400;color:var(--paper);}
 
-/* ── BADGE ── */
-.badge-placeholder {
-  position: absolute;
-  top: 8px; right: 8px;
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: rgba(255,214,0,0.1);
-  color: var(--yellow);
-  border: 1px solid rgba(255,214,0,0.18);
-  letter-spacing: 1px;
+.core{display:grid;grid-template-columns:1fr;gap:44px;}
+@media(min-width:900px){.core{grid-template-columns:1.15fr .85fr;gap:72px;align-items:start;}}
+
+.plaque{
+  border:1px solid rgba(232,166,61,.35);
+  padding:30px 28px;background:rgba(232,166,61,.05);
+}
+.plaque-line{
+  font-family:var(--f-data);font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--sodium);margin:0 0 14px;
+}
+.plaque h3{
+  font-family:var(--f-display);font-weight:400;font-size:23px;
+  line-height:1.24;margin:0 0 12px;letter-spacing:-.01em;
+}
+.plaque p{font-size:15.5px;color:#c9cbdd;margin:0 0 22px;}
+.plaque a{
+  font-family:var(--f-data);font-size:12px;letter-spacing:.1em;
+  color:var(--sodium);text-decoration:none;
+  border-bottom:1px solid rgba(232,166,61,.4);padding-bottom:3px;
+  word-break:break-all;
+}
+.plaque a:hover{border-color:var(--sodium);}
+
+/* ---------- Spektrallinien als Struktur ---------- */
+.lines{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px;}
+.line-row{
+  display:grid;grid-template-columns:1fr;gap:8px 40px;
+  padding:34px 0;border-top:1px solid rgba(230,232,242,.11);
+}
+@media(min-width:820px){
+  .line-row{grid-template-columns:170px 1fr;align-items:baseline;padding:40px 0;}
+}
+.line-row:last-child{border-bottom:1px solid rgba(230,232,242,.11);}
+.line-tag{font-family:var(--f-data);font-size:11px;letter-spacing:.16em;color:var(--paper-dim);}
+.line-tag b{display:block;font-weight:500;font-size:13px;margin-bottom:4px;color:var(--tone,var(--paper));letter-spacing:.1em;}
+.line-row h3{
+  font-family:var(--f-display);font-weight:400;font-size:clamp(21px,2.5vw,28px);
+  margin:0 0 10px;letter-spacing:-.012em;
+}
+.line-row p{margin:0;color:#c9cbdd;max-width:56ch;}
+
+/* ---------- Was drin ist ---------- */
+.drops{display:grid;grid-template-columns:1fr;gap:1px;background:rgba(230,232,242,.11);border:1px solid rgba(230,232,242,.11);}
+@media(min-width:760px){.drops{grid-template-columns:repeat(3,1fr);}}
+.drop{background:var(--plate);padding:32px 26px 34px;}
+.drop-n{font-family:var(--f-data);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--h-beta);margin:0 0 16px;}
+.drop h3{font-family:var(--f-display);font-weight:400;font-size:21px;margin:0 0 10px;letter-spacing:-.01em;}
+.drop p{margin:0;font-size:15.5px;color:#c9cbdd;}
+
+/* ---------- Abschluss ---------- */
+.close{text-align:center;padding-block:clamp(70px,10vw,130px);}
+.close h2{margin-inline:auto;max-width:17ch;}
+.close .body-col{margin-inline:auto;text-align:center;}
+.signoff{
+  font-family:var(--f-body);font-style:italic;font-size:clamp(18px,2vw,23px);
+  line-height:1.55;color:var(--h-beta);max-width:30ch;margin:0 auto 38px;
 }
 
-/* ── LIEFERANTEN ── */
-.tarif-placeholder {
-  margin-top: 12px;
-  padding: 10px;
-  border-radius: 6px;
-  background: var(--bg3);
-  border: 1px dashed var(--border);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.6;
-}
+footer{padding-block:36px;font-family:var(--f-data);font-size:11px;letter-spacing:.12em;color:var(--paper-dim);}
+.foot-row{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;}
+footer a{text-decoration:none;color:var(--paper-dim);}
+footer a:hover{color:var(--paper);}
 
-/* ── VERBRAUCH ── */
-.verbrauch-panel {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 22px;
-}
-.verbrauch-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 12px;
-}
-.v-label {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  color: var(--muted);
-  letter-spacing: 1px;
-  margin-bottom: 5px;
-}
-.v-input {
-  width: 100%;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  color: var(--green);
-  font-family: var(--mono);
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 9px 12px;
-  border-radius: 6px;
-  outline: none;
-  text-align: right;
-  transition: border-color .18s;
-}
-.v-input:focus { border-color: var(--green); }
+/* ---------- Scroll-Einblendung ---------- */
+.rise{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.3,1);}
+.rise.seen{opacity:1;transform:none;}
 
-/* ── MASSNAHMEN ── */
-.mass-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-  cursor: pointer;
-  transition: all .18s;
-  position: relative;
-  user-select: none;
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  .rise{opacity:1;transform:none;}
+  .absorb{transform:scaleY(1);}
+  html{scroll-behavior:auto;}
 }
-.mass-card:hover { border-color: rgba(0,230,118,0.4); }
-.mass-card.sel {
-  background: rgba(0,230,118,0.03);
-  border-color: var(--green);
-  box-shadow: 0 0 12px rgba(0,230,118,0.06);
-}
-.mass-check {
-  position: absolute;
-  top: 10px; right: 10px;
-  width: 22px; height: 22px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.72rem;
-  transition: all .18s;
-  color: transparent;
-}
-.mass-card.sel .mass-check {
-  background: var(--green);
-  border-color: var(--green);
-  color: #000;
-}
-.mass-icon { font-size: 1.4rem; margin-bottom: 8px; }
-.mass-name { font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; padding-right: 30px; }
-.mass-detail { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; }
-.mass-detail b { font-weight: 600; }
-.mass-detail .g { color: var(--green); }
-.mass-detail .y { color: var(--yellow); }
-.mass-detail .b { color: var(--blue); }
-
-/* ── ERGEBNIS ── */
-.result-panel {
-  background: var(--bg2);
-  border: 1px solid var(--green);
-  border-radius: 12px;
-  padding: 22px;
-  box-shadow: 0 0 30px rgba(0,230,118,0.04);
-  margin-top: 22px;
-}
-.result-hero {
-  text-align: center;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 18px;
-}
-.result-label {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  color: var(--muted);
-  letter-spacing: 2px;
-  margin-bottom: 6px;
-}
-.result-big {
-  font-family: var(--mono);
-  font-size: clamp(2rem, 6vw, 2.8rem);
-  font-weight: 700;
-  color: var(--green);
-  line-height: 1;
-}
-.result-sub {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-top: 6px;
-}
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 10px;
-}
-.stat-box {
-  text-align: center;
-  padding: 12px 8px;
-  background: var(--bg3);
-  border-radius: 8px;
-}
-.stat-val {
-  font-family: var(--mono);
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.stat-label {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  color: var(--muted);
-  letter-spacing: 1px;
-  margin-top: 4px;
-}
-
-/* ── WARN BOX ── */
-.warn-box {
-  margin-top: 16px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: rgba(255,214,0,0.04);
-  border: 1px solid rgba(255,214,0,0.12);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--yellow);
-  text-align: center;
-  line-height: 1.7;
-}
-
-/* ── EMPTY STATE ── */
-.empty {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--muted);
-}
-.empty-icon { font-size: 3.5rem; margin-bottom: 16px; opacity: .25; }
-.empty-text { font-size: 0.88rem; margin-bottom: 6px; }
-.empty-sub  { font-family: var(--mono); font-size: 0.72rem; }
-
-/* ── FOOTER ── */
-.footer {
-  margin-top: 40px;
-  padding: 18px;
-  border-radius: 10px;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  color: var(--muted);
-  text-align: center;
-  line-height: 2;
-}
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.anim-in { animation: fadeUp .4s ease both; }
-.anim-d1 { animation-delay: .05s; }
-.anim-d2 { animation-delay: .10s; }
-.anim-d3 { animation-delay: .15s; }
-.anim-d4 { animation-delay: .20s; }
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════ HERO ═══════════════════════ -->
-<div class="hero">
-  <div class="hero-badge">Für Energieberater in Deutschland</div>
-  <h1>Partnerfirmen &amp; Sparrechner<br><span>pro Postleitzahl</span></h1>
-  <p>Finden Sie Telefon-Partnerfirmen, regionale Energielieferanten und berechnen Sie die Kostenersparnis für Ihre Kunden – alles nach PLZ.</p>
+<div class="wrap">
+  <header class="masthead">
+    <a class="wordmark" href="#top">Extra<span>7</span></a>
+    <div class="langswitch" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
 </div>
 
-<!-- ═══════════════════════ NAV ═══════════════════════ -->
-<div class="nav">
-  <div class="nav-inner">
-    <div class="logo">ENERGIE<span>BERATER</span></div>
-    <div class="tabs">
-      <button class="tab active" data-tab="partner" onclick="switchTab('partner')">Partnerfirmen</button>
-      <button class="tab" data-tab="lieferanten" onclick="switchTab('lieferanten')">Energielieferanten</button>
-      <button class="tab" data-tab="rechner" onclick="switchTab('rechner')">Kostenrechner</button>
+<!-- Signature: Absorptionsspektrum -->
+<div class="spectrum-shell" id="top">
+  <div class="spectrum" aria-hidden="true">
+    <div class="absorb" style="left:4.2%;--w:3px;--d:.25s"></div>
+    <div class="absorb" style="left:33.2%;--w:4px;--d:.45s"></div>
+    <div class="absorb" style="left:65.3%;--w:5px;--d:.65s"></div>
+    <div class="absorb" style="left:86.3%;--w:4px;--d:.85s"></div>
+    <div class="absorb" style="left:18%;--w:1px;--d:1s"></div>
+    <div class="absorb" style="left:51%;--w:1px;--d:1.1s"></div>
+    <div class="absorb" style="left:73%;--w:1px;--d:1.2s"></div>
+  </div>
+  <div class="wrap">
+    <div class="readout">
+      <span>380 nm</span>
+      <span data-de="Absorptionsspektrum · vier Linien gelesen" data-en="Absorption spectrum · four lines read">Absorptionsspektrum · vier Linien gelesen</span>
+      <span>700 nm</span>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════ MAIN ═══════════════════════ -->
-<div class="main">
+<main>
+<section class="hero wrap">
+  <div class="hero-inner">
+    <p class="eyebrow" data-de="Eine Community von Synthesizern" data-en="A community of synthesizers">Eine Community von Synthesizern</p>
+    <h1><span data-de="Hör auf," data-en="Stop">Hör auf,</span><br><em data-de="zuzusehen." data-en="watching.">zuzusehen.</em></h1>
+  </div>
+  <p class="hero-lede" data-de="Extra7 verbindet Wissenschaft, Poesie und menschliche Höchstleistung zu einer Praxis. Kein Kurs, den man abschließt — ein fortlaufender Prozess aus Dateninfusion und kalibrierter Reflexion." data-en="Extra7 brings science, poetry and peak human performance together into one practice. Not a course you finish — an ongoing process of data infusion and calibrated reflection.">Extra7 verbindet Wissenschaft, Poesie und menschliche Höchstleistung zu einer Praxis. Kein Kurs, den man abschließt — ein fortlaufender Prozess aus Dateninfusion und kalibrierter Reflexion.</p>
+  <div class="hero-actions">
+    <a class="btn" href="#beitreten" data-de="Mitglied werden" data-en="Become a member">Mitglied werden</a>
+    <a class="btn-quiet" href="#herzstueck" data-de="Was ist Carl Sagan Mode?" data-en="What is Carl Sagan Mode?">Was ist Carl Sagan Mode?</a>
+  </div>
+</section>
 
-  <!-- SUCHE -->
-  <div class="search-panel">
-    <div class="sec-title" style="margin-bottom:14px">⚡ Postleitzahl eingeben</div>
-    <div class="search-row">
-      <input class="plz-input" id="plz" type="text" maxlength="5" placeholder="PLZ" oninput="this.value=this.value.replace(/\D/g,'')" onkeydown="if(event.key==='Enter')doSearch()">
-      <div class="meta-col">
-        <select class="meta-select" id="gebaeudetyp">
-          <option value="efh">Einfamilienhaus</option>
-          <option value="dhh">Doppelhaushälfte</option>
-          <option value="rh">Reihenhaus</option>
-          <option value="mfh">Mehrfamilienhaus</option>
-          <option value="etw">Eigentumswohnung</option>
-        </select>
-        <input class="meta-input" id="baujahr" type="text" placeholder="Baujahr z.B. 1980" value="1980">
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- Herzstück -->
+<section class="band" id="herzstueck">
+  <div class="wrap">
+    <p class="sec-label rise" data-de="Das technische Herzstück" data-en="The technical heart">Das technische Herzstück</p>
+    <div class="core">
+      <div class="rise">
+        <h2 data-de="Ein Protokoll für tiefes Denken" data-en="A protocol for deep thinking">Ein Protokoll für tiefes Denken</h2>
+        <div class="body-col">
+          <p data-de="Im Zentrum der Arbeitsweise steht der Carl Sagan Mode System Prompt. Er funktioniert wie ein Verschlüsselungsprotokoll: Er legt fest, wie ein Gedanke behandelt wird, bevor er beantwortet wird." data-en="At the centre of the method sits the Carl Sagan Mode System Prompt. It works like an encryption protocol: it sets out how a thought is handled before it gets answered.">Im Zentrum der Arbeitsweise steht der Carl Sagan Mode System Prompt. Er funktioniert wie ein Verschlüsselungsprotokoll: Er legt fest, wie ein Gedanke behandelt wird, bevor er beantwortet wird.</p>
+          <p data-de="Das Protokoll verpflichtet die künstliche Intelligenz — oder einen menschlichen Mentor — auf <strong>absolute intellektuelle Treue</strong>. Keine Schmeichelei, keine bequemen Abkürzungen, keine Antwort, die nur gefallen will." data-en="The protocol commits the artificial intelligence — or a human mentor — to <strong>absolute intellectual fidelity</strong>. No flattery, no comfortable shortcuts, no answer that only wants to please.">Das Protokoll verpflichtet die künstliche Intelligenz — oder einen menschlichen Mentor — auf <strong>absolute intellektuelle Treue</strong>. Keine Schmeichelei, keine bequemen Abkürzungen, keine Antwort, die nur gefallen will.</p>
+        </div>
       </div>
-      <button class="search-btn" onclick="doSearch()">SUCHEN</button>
+      <aside class="plaque rise">
+        <p class="plaque-line">656.3 nm · H-α</p>
+        <h3 data-de="Carl Sagan Mode System Prompt" data-en="Carl Sagan Mode System Prompt">Carl Sagan Mode System Prompt</h3>
+        <p data-de="Der vollständige Prompt, offen einsehbar. Kopieren, einsetzen, prüfen." data-en="The full prompt, openly readable. Copy it, run it, test it.">Der vollständige Prompt, offen einsehbar. Kopieren, einsetzen, prüfen.</p>
+        <a href="https://bit.ly/451dmTO" rel="noopener">bit.ly/451dmTO →</a>
+      </aside>
     </div>
-    <div class="region-label" id="region-label" style="display:none"></div>
   </div>
+</section>
 
-  <!-- CONTENT -->
-  <div id="content"></div>
+<!-- Die drei Linien -->
+<section class="band band--lift">
+  <div class="wrap">
+    <p class="sec-label rise" data-de="Was Mitgliedschaft bedeutet" data-en="What membership means">Was Mitgliedschaft bedeutet</p>
+    <h2 class="rise" data-de="Drei Linien im Spektrum" data-en="Three lines in the spectrum">Drei Linien im Spektrum</h2>
+    <div class="body-col rise" style="margin-bottom:44px">
+      <p data-de="Eine Mitgliedschaft ist keine Transaktion. Sie steht für drei Dinge, die sich im Alltag messen lassen." data-en="Membership is not a transaction. It stands for three things you can actually measure in daily practice.">Eine Mitgliedschaft ist keine Transaktion. Sie steht für drei Dinge, die sich im Alltag messen lassen.</p>
+    </div>
 
-  <!-- FOOTER -->
-  <div class="footer">
-    ENERGIEBERATER · PLZ-Partner-Finder v1.0<br>
-    Partnerfirmen (Telefon) · Energielieferanten · Kostenersparnis-Rechner<br>
-    Daten werden laufend ergänzt · Stand: März 2026
+    <div class="lines">
+      <article class="line-row rise">
+        <p class="line-tag" style="--tone:var(--calcium)"><b>Ca II K</b>393.4 nm</p>
+        <div>
+          <h3 data-de="Commitment zur Tiefe" data-en="Commitment to depth">Commitment zur Tiefe</h3>
+          <p data-de="Die Mitgliedschaft ist ein Bekenntnis dazu, die Rolle des passiven Beobachters abzulegen. Du liest nicht mit — du arbeitest mit." data-en="Membership is a pledge to shed the role of the passive observer. You don't follow along — you work along.">Die Mitgliedschaft ist ein Bekenntnis dazu, die Rolle des passiven Beobachters abzulegen. Du liest nicht mit — du arbeitest mit.</p>
+        </div>
+      </article>
+      <article class="line-row rise">
+        <p class="line-tag" style="--tone:var(--h-beta)"><b>H-β</b>486.1 nm</p>
+        <div>
+          <h3 data-de="Kontinuierlicher Prozess" data-en="A continuous process">Kontinuierlicher Prozess</h3>
+          <p data-de="Wie die Transformation der NASA-Kultur ist Mentaltraining kein einmaliges Ereignis. Es ist ein ständiger Prozess aus Dateninfusion und kalibrierter Reflexion." data-en="Like the transformation of NASA's culture, mental training is not a one-time event. It is an ongoing process of data infusion and calibrated reflection.">Wie die Transformation der NASA-Kultur ist Mentaltraining kein einmaliges Ereignis. Es ist ein ständiger Prozess aus Dateninfusion und kalibrierter Reflexion.</p>
+        </div>
+      </article>
+      <article class="line-row rise">
+        <p class="line-tag" style="--tone:var(--sodium)"><b>Na D</b>589.0 nm</p>
+        <div>
+          <h3 data-de="Exklusiver Zugang" data-en="Exclusive access">Exklusiver Zugang</h3>
+          <p data-de="Jeden Monat die tiefsten Analysen — die Saganpads — plus neue Erkenntnisse zu Phänomenen wie dem interstellaren Besucher 3I/ATLAS und frische Hypnose-Protokolle." data-en="Every month the deepest analyses — the Saganpads — plus new findings on phenomena such as the interstellar visitor 3I/ATLAS, and fresh hypnosis protocols.">Jeden Monat die tiefsten Analysen — die Saganpads — plus neue Erkenntnisse zu Phänomenen wie dem interstellaren Besucher 3I/ATLAS und frische Hypnose-Protokolle.</p>
+        </div>
+      </article>
+    </div>
   </div>
-</div>
+</section>
+
+<!-- Methoden: NLP-Grundlagen -->
+<section class="band">
+  <div class="wrap">
+    <p class="sec-label rise" data-de="Die Werkzeuge" data-en="The tools">Die Werkzeuge</p>
+    <h2 class="rise" data-de="Neuro-Linguistisches Programmieren" data-en="Neuro-linguistic programming">Neuro-Linguistisches Programmieren</h2>
+    <div class="body-col rise" style="margin-bottom:44px">
+      <p data-de="NLP ist ein Modell dafür, wie Sprache und Wahrnehmung zusammenhängen — und wie sich die Kommunikation mit sich selbst und mit anderen dadurch verändern lässt. Drei Bausteine bilden die Basis." data-en="NLP is a model of how language and perception connect — and how that changes the way you communicate with yourself and with others. Three building blocks form the base.">NLP ist ein Modell dafür, wie Sprache und Wahrnehmung zusammenhängen — und wie sich die Kommunikation mit sich selbst und mit anderen dadurch verändern lässt. Drei Bausteine bilden die Basis.</p>
+    </div>
+
+    <div class="drops rise">
+      <div class="drop">
+        <p class="drop-n" data-de="Wahrnehmung" data-en="Perception">Wahrnehmung</p>
+        <h3>VAKOG</h3>
+        <p data-de="Informationen laufen über fünf Sinneskanäle: visuell, auditiv, kinästhetisch, olfaktorisch, gustatorisch. Wer den bevorzugten Kanal seines Gegenübers erkennt, redet weniger aneinander vorbei." data-en="Information travels through five sensory channels: visual, auditory, kinaesthetic, olfactory, gustatory. Spotting which one someone favours cuts down on talking past each other.">Informationen laufen über fünf Sinneskanäle: visuell, auditiv, kinästhetisch, olfaktorisch, gustatorisch. Wer den bevorzugten Kanal seines Gegenübers erkennt, redet weniger aneinander vorbei.</p>
+      </div>
+      <div class="drop">
+        <p class="drop-n" data-de="Vorannahme" data-en="Presupposition">Vorannahme</p>
+        <h3 data-de="Landkarte und Gebiet" data-en="Map and territory">Landkarte und Gebiet</h3>
+        <p data-de="Die Landkarte ist nicht das Gebiet. Jeder sieht die Welt durch eine eigene Brille — und weil das Modell subjektiv ist, ist es auch veränderbar." data-en="The map is not the territory. Everyone sees the world through their own lens — and because the model is subjective, it can be changed.">Die Landkarte ist nicht das Gebiet. Jeder sieht die Welt durch eine eigene Brille — und weil das Modell subjektiv ist, ist es auch veränderbar.</p>
+      </div>
+      <div class="drop">
+        <p class="drop-n" data-de="Technik" data-en="Technique">Technik</p>
+        <h3 data-de="Anker setzen" data-en="Setting anchors">Anker setzen</h3>
+        <p data-de="Ein Anker ist ein Reiz-Reaktions-Muster. Über den Moment of Excellence lässt sich ein starker eigener Zustand mit einer Körperstelle verknüpfen und später gezielt abrufen." data-en="An anchor is a stimulus-response pattern. Via the moment of excellence you link a strong state of your own to a point on the body and recall it deliberately later.">Ein Anker ist ein Reiz-Reaktions-Muster. Über den Moment of Excellence lässt sich ein starker eigener Zustand mit einer Körperstelle verknüpfen und später gezielt abrufen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Methoden: Induktion -->
+<section class="band band--lift">
+  <div class="wrap">
+    <p class="sec-label rise" data-de="Die Praxis" data-en="The practice">Die Praxis</p>
+    <div class="core">
+      <div class="rise">
+        <h2 data-de="Induktion als Entspannungsmethode" data-en="Induction as a relaxation method">Induktion als Entspannungsmethode</h2>
+        <div class="body-col">
+          <p data-de="Hypnose ist hier kein Kunststück, sondern ein natürlicher Zustand tiefer Entspannung — derselbe, den man kurz vor dem Einschlafen streift. Genutzt wird er für Regeneration und Konzentration." data-en="Hypnosis here is not a trick but a natural state of deep relaxation — the same one you brush past just before falling asleep. It is used for recovery and focus.">Hypnose ist hier kein Kunststück, sondern ein natürlicher Zustand tiefer Entspannung — derselbe, den man kurz vor dem Einschlafen streift. Genutzt wird er für Regeneration und Konzentration.</p>
+          <p data-de="Die Einleitung arbeitet mit <strong>Natur-Metaphorik</strong>: der Gang durch einen grünen Wald hin zu einem stillen See. Solche Bilder ziehen die Aufmerksamkeit von äußeren Sorgen ab und richten den Fokus nach innen." data-en="The induction works with <strong>nature imagery</strong>: a walk through green forest towards a still lake. Images like these pull attention away from outside worries and turn the focus inward.">Die Einleitung arbeitet mit <strong>Natur-Metaphorik</strong>: der Gang durch einen grünen Wald hin zu einem stillen See. Solche Bilder ziehen die Aufmerksamkeit von äußeren Sorgen ab und richten den Fokus nach innen.</p>
+          <p data-de="Mentale Entspannung zieht die körperliche nach sich. Ruhige, geführte Atmung verstärkt das — eine <strong>mentale Massage</strong> für die Muskulatur, ohne Hektik und ohne harte Reize." data-en="Mental relaxation pulls the physical along with it. Calm, guided breathing reinforces the effect — a <strong>mental massage</strong> for the muscles, with no rush and no harsh stimuli.">Mentale Entspannung zieht die körperliche nach sich. Ruhige, geführte Atmung verstärkt das — eine <strong>mentale Massage</strong> für die Muskulatur, ohne Hektik und ohne harte Reize.</p>
+        </div>
+      </div>
+      <aside class="plaque rise">
+        <p class="plaque-line" data-de="Grundsatz" data-en="Principle">Grundsatz</p>
+        <h3 data-de="Du behältst die Kontrolle" data-en="You stay in control">Du behältst die Kontrolle</h3>
+        <p data-de="Jede Sitzung ist freiwillig, jederzeit abbrechbar und darauf ausgelegt, dein eigenes Urteilsvermögen zu stärken — nicht es zu umgehen. Wer Zweifel hat, klärt sie vorher, nicht in Trance." data-en="Every session is voluntary, can be stopped at any point, and is built to sharpen your own judgement — not to bypass it. Doubts get settled beforehand, not in trance.">Jede Sitzung ist freiwillig, jederzeit abbrechbar und darauf ausgelegt, dein eigenes Urteilsvermögen zu stärken — nicht es zu umgehen. Wer Zweifel hat, klärt sie vorher, nicht in Trance.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Was monatlich kommt -->
+<section class="band">
+  <div class="wrap">
+    <p class="sec-label rise" data-de="Jeden Monat im Postfach" data-en="In your inbox every month">Jeden Monat im Postfach</p>
+    <div class="drops rise">
+      <div class="drop">
+        <p class="drop-n" data-de="Analyse" data-en="Analysis">Analyse</p>
+        <h3>Saganpads</h3>
+        <p data-de="Eine ausgearbeitete Tiefenanalyse pro Monat. Ein Thema, bis zum Grund durchgedacht." data-en="One worked-through deep analysis per month. A single topic, thought through to the bottom.">Eine ausgearbeitete Tiefenanalyse pro Monat. Ein Thema, bis zum Grund durchgedacht.</p>
+      </div>
+      <div class="drop">
+        <p class="drop-n" data-de="Beobachtung" data-en="Observation">Beobachtung</p>
+        <h3>3I/ATLAS</h3>
+        <p data-de="Laufende Einordnung zum interstellaren Besucher und verwandten Phänomenen — Daten statt Deutung." data-en="Ongoing coverage of the interstellar visitor and related phenomena — data before interpretation.">Laufende Einordnung zum interstellaren Besucher und verwandten Phänomenen — Daten statt Deutung.</p>
+      </div>
+      <div class="drop">
+        <p class="drop-n" data-de="Praxis" data-en="Practice">Praxis</p>
+        <h3 data-de="Hypnose-Protokolle" data-en="Hypnosis protocols">Hypnose-Protokolle</h3>
+        <p data-de="Neue Protokolle für Mentaltraining und Regeneration, aufgebaut auf ruhigen Theta-Frequenzen." data-en="New protocols for mental training and recovery, built on calm theta frequencies.">Neue Protokolle für Mentaltraining und Regeneration, aufgebaut auf ruhigen Theta-Frequenzen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- Abschluss -->
+<section class="band close" id="beitreten">
+  <div class="wrap">
+    <p class="sec-label rise" style="border:0;padding:0" data-de="Beitreten" data-en="Join">Beitreten</p>
+    <h2 class="rise" data-de="Nicht Kunde. Förderer." data-en="Not a customer. A patron.">Nicht Kunde. Förderer.</h2>
+    <div class="body-col rise" style="margin-bottom:36px">
+      <p data-de="Ziel ist eine neue Ära des Verstehens, in der Wissenschaft, Poesie und menschliche Höchstleistung miteinander verschmelzen. Wer beitritt, finanziert nicht nur ein Produkt — er trägt eine radikale Erkundung des eigenen Geistes mit." data-en="The aim is a new era of understanding in which science, poetry and peak human performance merge. Joining doesn't just fund a product — it carries a radical exploration of your own mind.">Ziel ist eine neue Ära des Verstehens, in der Wissenschaft, Poesie und menschliche Höchstleistung miteinander verschmelzen. Wer beitritt, finanziert nicht nur ein Produkt — er trägt eine radikale Erkundung des eigenen Geistes mit.</p>
+    </div>
+    <p class="signoff rise" data-de="Bleib wachsam. Bleib sicher. Und bereite dich auf die nächste Stufe der Dateninfusion vor." data-en="Stay alert. Stay safe. And prepare for the next stage of data infusion.">Bleib wachsam. Bleib sicher. Und bereite dich auf die nächste Stufe der Dateninfusion vor.</p>
+    <a class="btn rise" href="#" data-cta data-de="Mitgliedschaft starten" data-en="Start membership">Mitgliedschaft starten</a>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><div class="rule"></div></div>
+<footer class="wrap">
+  <div class="foot-row">
+    <span>© <span id="yr">2026</span> Extra7</span>
+    <span><a href="#" data-de="Impressum" data-en="Imprint">Impressum</a> · <a href="#" data-de="Datenschutz" data-en="Privacy">Datenschutz</a> · <a href="#" data-de="Widerruf" data-en="Withdrawal">Widerruf</a></span>
+  </div>
+</footer>
 
 <script>
-// ══════════════════════════════════════════════════════════════
-// DATENBANK
-// ══════════════════════════════════════════════════════════════
+document.getElementById('yr').textContent = new Date().getFullYear();
 
-const DB = {
-  "0": {
-    region: "Sachsen / Thüringen / Brandenburg",
-    haupt: { name:"EnergieSachsen GmbH", tel:"+49 351 8800-100", email:"beratung@energiesachsen.de",
-      leistungen:["Energieausweis","Heizungstausch","Photovoltaik","Wärmepumpe"], bew:4.7, zert:true },
-    alt: [
-      { name:"SolarDresden24", tel:"+49 351 2120-55", fokus:"Photovoltaik & Speicher", bew:4.5 },
-      { name:"Wärmetechnik Ost GmbH", tel:"+49 361 7340-80", fokus:"Wärmepumpen & Heizung", bew:4.3 },
-      { name:"GreenBuild Leipzig", tel:"+49 341 5580-20", fokus:"Gebäudedämmung & BAFA", bew:4.6 },
-    ],
-    liefer: [
-      { name:"enviaM", typ:"Strom & Gas", reg:"Ostdeutschland" },
-      { name:"DREWAG", typ:"Strom", reg:"Dresden" },
-      { name:"Stadtwerke Leipzig", typ:"Strom & Gas", reg:"Leipzig" },
-    ]
-  },
-  "1": {
-    region: "Berlin / Brandenburg",
-    haupt: { name:"Berliner Energieberatung AG", tel:"+49 30 5500-200", email:"info@berliner-energieberatung.de",
-      leistungen:["iSFP","Energieausweis","KfW-Förderung","Heizungsoptimierung"], bew:4.8, zert:true },
-    alt: [
-      { name:"SolarBerlin Pro", tel:"+49 30 2230-40", fokus:"Photovoltaik & Balkonkraftwerke", bew:4.4 },
-      { name:"Wärmewende Brandenburg", tel:"+49 331 8870-15", fokus:"Wärmepumpen & GEG-Beratung", bew:4.6 },
-      { name:"Dämmprofi Berlin", tel:"+49 30 6690-88", fokus:"Fassade & Dach Dämmung", bew:4.2 },
-    ],
-    liefer: [
-      { name:"Vattenfall", typ:"Strom & Wärme", reg:"Berlin" },
-      { name:"GASAG", typ:"Gas & Wärme", reg:"Berlin" },
-      { name:"E.ON Energie", typ:"Strom & Gas", reg:"Bundesweit" },
-    ]
-  },
-  "2": {
-    region: "Hamburg / Schleswig-Holstein / Niedersachsen Nord",
-    haupt: { name:"NordEnergie Beratung GmbH", tel:"+49 40 7200-300", email:"kontakt@nordenergie-beratung.de",
-      leistungen:["Energieausweis","Heizungstausch","PV-Anlagen","Fördermittelberatung"], bew:4.6, zert:true },
-    alt: [
-      { name:"HanseSolar GmbH", tel:"+49 40 3310-60", fokus:"Solar & Speichersysteme", bew:4.7 },
-      { name:"Wärmetechnik Nord", tel:"+49 431 5540-25", fokus:"Wärmepumpe & Fernwärme", bew:4.3 },
-      { name:"EcoHaus Lüneburg", tel:"+49 4131 7720-10", fokus:"Altbausanierung & Dämmung", bew:4.5 },
-    ],
-    liefer: [
-      { name:"Hamburg Energie", typ:"Ökostrom & Gas", reg:"Hamburg" },
-      { name:"E.ON Energie", typ:"Strom & Gas", reg:"Bundesweit" },
-      { name:"SH Netz", typ:"Netz", reg:"Schleswig-Holstein" },
-    ]
-  },
-  "3": {
-    region: "Hannover / Niedersachsen / Sachsen-Anhalt",
-    haupt: { name:"Energiehaus Niedersachsen", tel:"+49 511 8800-150", email:"info@energiehaus-nds.de",
-      leistungen:["iSFP","GEG-Beratung","Heizungstausch","Fördermittel"], bew:4.5, zert:true },
-    alt: [
-      { name:"SolarPower Hannover", tel:"+49 511 3340-70", fokus:"PV & E-Mobilität", bew:4.4 },
-      { name:"Klimaschutz Braunschweig", tel:"+49 531 2210-90", fokus:"Wärmepumpe & Geothermie", bew:4.3 },
-      { name:"DämmExperte Magdeburg", tel:"+49 391 5560-30", fokus:"KfW-Sanierung & Dämmung", bew:4.6 },
-    ],
-    liefer: [
-      { name:"enercity", typ:"Strom & Gas", reg:"Hannover" },
-      { name:"Avacon", typ:"Strom & Gas", reg:"Niedersachsen / SA" },
-      { name:"SWM Magdeburg", typ:"Strom & Gas", reg:"Magdeburg" },
-    ]
-  },
-  "4": {
-    region: "Düsseldorf / NRW West / Ruhrgebiet",
-    haupt: { name:"EnergieWende NRW GmbH", tel:"+49 211 9900-400", email:"beratung@energiewende-nrw.de",
-      leistungen:["Energieausweis","BEG-Förderung","Heizungstausch","PV-Anlagen"], bew:4.9, zert:true },
-    alt: [
-      { name:"RheinSolar GmbH", tel:"+49 211 4450-20", fokus:"Photovoltaik & Speicher", bew:4.7 },
-      { name:"Wärmeprofi Essen", tel:"+49 201 8870-55", fokus:"Wärmepumpe & Fußbodenheizung", bew:4.4 },
-      { name:"GreenHome Münster", tel:"+49 251 3320-15", fokus:"Passivhaus & Neubau-Beratung", bew:4.8 },
-    ],
-    liefer: [
-      { name:"Stadtwerke Düsseldorf", typ:"Strom & Gas", reg:"Düsseldorf" },
-      { name:"RWE / innogy", typ:"Strom & Gas", reg:"NRW" },
-      { name:"Naturstrom AG", typ:"Ökostrom", reg:"Bundesweit" },
-    ]
-  },
-  "5": {
-    region: "Köln / Bonn / NRW Süd",
-    haupt: { name:"RheinEnergie Beratung", tel:"+49 221 7700-500", email:"energieberatung@rheinenergie-beratung.de",
-      leistungen:["Energieausweis","Heizungstausch","PV","iSFP","BAFA-Förderung"], bew:4.7, zert:true },
-    alt: [
-      { name:"SolarRheinland", tel:"+49 221 8810-30", fokus:"PV-Großanlagen & Gewerbe", bew:4.5 },
-      { name:"KlimaHaus Bonn", tel:"+49 228 5530-40", fokus:"Altbausanierung & GEG", bew:4.6 },
-      { name:"WärmePunkt Siegen", tel:"+49 271 2240-60", fokus:"Wärmepumpe & Pellets", bew:4.3 },
-    ],
-    liefer: [
-      { name:"RheinEnergie", typ:"Strom & Gas", reg:"Köln" },
-      { name:"SWB Bonn", typ:"Strom & Gas", reg:"Bonn" },
-      { name:"Lichtblick", typ:"Ökostrom & Gas", reg:"Bundesweit" },
-    ]
-  },
-  "6": {
-    region: "Frankfurt / Hessen / Rheinland-Pfalz",
-    haupt: { name:"MainEnergie Consulting", tel:"+49 69 8800-600", email:"info@mainenergie-consulting.de",
-      leistungen:["Energieausweis","Sanierungsfahrplan","PV","Wärmepumpe","KfW"], bew:4.6, zert:true },
-    alt: [
-      { name:"SolarHessen GmbH", tel:"+49 69 4460-15", fokus:"PV & Mieterstrom", bew:4.5 },
-      { name:"Wärmelösung Mainz", tel:"+49 6131 7730-20", fokus:"Heizungsmodernisierung", bew:4.4 },
-      { name:"GreenBau Darmstadt", tel:"+49 6151 8850-30", fokus:"Neubau & Passivhaus", bew:4.7 },
-    ],
-    liefer: [
-      { name:"Mainova", typ:"Strom & Gas", reg:"Frankfurt" },
-      { name:"ENTEGA", typ:"Ökostrom & Gas", reg:"Südhessen" },
-      { name:"EWR", typ:"Strom & Gas", reg:"Rheinhessen" },
-    ]
-  },
-  "7": {
-    region: "Stuttgart / Baden-Württemberg",
-    haupt: { name:"EnergieZentrum BaWü", tel:"+49 711 9900-700", email:"beratung@energiezentrum-bawue.de",
-      leistungen:["iSFP","Energieausweis","Heizungstausch","PV","E-Mobilität"], bew:4.8, zert:true },
-    alt: [
-      { name:"SchwarzwaldSolar", tel:"+49 761 5540-20", fokus:"PV & Batteriespeicher", bew:4.6 },
-      { name:"Wärmetechnik Stuttgart", tel:"+49 711 3370-45", fokus:"Wärmepumpe & Hybridheizung", bew:4.5 },
-      { name:"EcoBau Karlsruhe", tel:"+49 721 8820-10", fokus:"Gebäudehülle & Fenster", bew:4.4 },
-    ],
-    liefer: [
-      { name:"EnBW", typ:"Strom & Gas", reg:"Baden-Württemberg" },
-      { name:"Stadtwerke Stuttgart", typ:"Strom & Gas", reg:"Stuttgart" },
-      { name:"badenova", typ:"Ökostrom & Gas", reg:"Südbaden" },
-    ]
-  },
-  "8": {
-    region: "München / Bayern Süd",
-    haupt: { name:"BayernEnergie Beratung AG", tel:"+49 89 5500-800", email:"info@bayernenergie-beratung.de",
-      leistungen:["Energieausweis","iSFP","Heizungstausch","PV","BAFA/KfW"], bew:4.9, zert:true },
-    alt: [
-      { name:"AlpenSolar München", tel:"+49 89 2230-55", fokus:"PV & Wallbox", bew:4.8 },
-      { name:"Wärmewende Bayern", tel:"+49 89 7750-30", fokus:"Wärmepumpe & Geothermie", bew:4.6 },
-      { name:"IsarDämm GmbH", tel:"+49 89 4480-20", fokus:"Dachdämmung & Fassade", bew:4.5 },
-    ],
-    liefer: [
-      { name:"SWM München", typ:"Strom & Gas & Fernwärme", reg:"München" },
-      { name:"Bayernwerk", typ:"Strom", reg:"Bayern" },
-      { name:"Polarstern", typ:"Ökostrom & Gas", reg:"Bundesweit" },
-    ]
-  },
-  "9": {
-    region: "Nürnberg / Franken / Bayern Nord",
-    haupt: { name:"FrankenEnergie Beratung", tel:"+49 911 8800-900", email:"kontakt@frankenenergie-beratung.de",
-      leistungen:["Energieausweis","Heizungscheck","PV-Beratung","Fördermittel"], bew:4.5, zert:true },
-    alt: [
-      { name:"SolarFranken GmbH", tel:"+49 911 3350-10", fokus:"PV & Agri-Solar", bew:4.4 },
-      { name:"WärmeWerk Nürnberg", tel:"+49 911 6640-25", fokus:"Pellet & Wärmepumpe", bew:4.3 },
-      { name:"GreenBau Würzburg", tel:"+49 931 7780-40", fokus:"KfW-Effizienzhaus", bew:4.6 },
-    ],
-    liefer: [
-      { name:"N-ERGIE", typ:"Strom & Gas", reg:"Nürnberg" },
-      { name:"Stadtwerke Würzburg", typ:"Strom & Gas", reg:"Würzburg" },
-      { name:"E.ON Energie", typ:"Strom & Gas", reg:"Bundesweit" },
-    ]
-  }
-};
+/* Sprache umschalten */
+const nodes = document.querySelectorAll('[data-de][data-en]');
+document.querySelectorAll('.langswitch button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const lang = btn.dataset.lang;
+    document.documentElement.lang = lang;
+    nodes.forEach(n => n.innerHTML = n.dataset[lang]);
+    document.querySelectorAll('.langswitch button').forEach(b=>
+      b.setAttribute('aria-pressed', String(b === btn)));
+  });
+});
 
-const MASSNAHMEN = [
-  { id:"pv",       icon:"☀️", label:"Photovoltaik-Anlage",   kosten:"8.000 – 18.000 €", spar:1200, foerd:"bis 25% BAFA", amort:"8–12 Jahre" },
-  { id:"wp",       icon:"🌡️", label:"Wärmepumpe",            kosten:"15.000 – 35.000 €", spar:1800, foerd:"bis 40% BEG", amort:"10–15 Jahre" },
-  { id:"daemmung", icon:"🧱", label:"Gebäudedämmung",        kosten:"12.000 – 40.000 €", spar:900,  foerd:"bis 20% KfW", amort:"12–18 Jahre" },
-  { id:"fenster",  icon:"🪟", label:"Fensteraustausch",      kosten:"8.000 – 20.000 €",  spar:600,  foerd:"bis 20% KfW", amort:"15–20 Jahre" },
-  { id:"heizung",  icon:"🔧", label:"Heizungsoptimierung",   kosten:"2.000 – 8.000 €",   spar:400,  foerd:"bis 15% BAFA", amort:"5–8 Jahre" },
-  { id:"smart",    icon:"📱", label:"Smart Home Energie",    kosten:"1.500 – 5.000 €",   spar:300,  foerd:"keine",        amort:"4–7 Jahre" },
-];
-
-// ══════════════════════════════════════════════════════════════
-// STATE
-// ══════════════════════════════════════════════════════════════
-
-let currentTab = "partner";
-let currentData = null;
-let selectedMass = new Set();
-
-// ══════════════════════════════════════════════════════════════
-// LOGIK
-// ══════════════════════════════════════════════════════════════
-
-function stars(n) { return "★".repeat(Math.floor(n)) + (n%1>=0.5?"½":""); }
-function fmt(n) { return n.toLocaleString("de-DE"); }
-
-function switchTab(tab) {
-  currentTab = tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
-  render();
-}
-
-function doSearch() {
-  const plz = document.getElementById('plz').value;
-  if (plz.length < 1) return;
-  const key = plz.charAt(0);
-  currentData = DB[key] || null;
-  const rl = document.getElementById('region-label');
-  if (currentData) {
-    rl.style.display = 'block';
-    rl.innerHTML = `Region: <b>${currentData.region}</b>`;
-  } else {
-    rl.style.display = 'block';
-    rl.innerHTML = `Keine Daten für PLZ <b>${plz}</b> gefunden.`;
-  }
-  render();
-}
-
-function toggleMass(id) {
-  if (selectedMass.has(id)) selectedMass.delete(id); else selectedMass.add(id);
-  render();
-}
-
-// ══════════════════════════════════════════════════════════════
-// RENDER
-// ══════════════════════════════════════════════════════════════
-
-function render() {
-  const el = document.getElementById('content');
-
-  // PARTNER TAB
-  if (currentTab === 'partner') {
-    if (!currentData) { el.innerHTML = emptyState(); return; }
-    const h = currentData.haupt;
-    let html = `
-      <div class="sec-title anim-in">★ Empfohlener Hauptpartner</div>
-      <div class="partner-main anim-in anim-d1">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
-          <div>
-            <div class="partner-name">${h.name}</div>
-            <div class="partner-tel">📞 ${h.tel}</div>
-            <div class="partner-email">✉️ ${h.email}</div>
-            <div class="partner-tags">${h.leistungen.map(l=>`<span class="tag">${l}</span>`).join('')}</div>
-          </div>
-          <div style="text-align:right">
-            <div class="stars">${stars(h.bew)} ${h.bew}</div>
-            ${h.zert ? '<div class="badge-cert">✓ BAFA-zertifiziert</div>' : ''}
-          </div>
-        </div>
-      </div>
-      <div class="sec-title anim-in anim-d2">Alternativen in der Region</div>
-      <div class="card-grid">
-        ${currentData.alt.map((a,i)=>`
-          <div class="card anim-in anim-d${i+2}">
-            <div class="card-name">${a.name}</div>
-            <div class="card-sub">📞 ${a.tel}</div>
-            <div class="card-accent">${a.fokus}</div>
-            <div class="card-stars">${stars(a.bew)} ${a.bew}</div>
-          </div>
-        `).join('')}
-      </div>`;
-    el.innerHTML = html;
-  }
-
-  // LIEFERANTEN TAB
-  else if (currentTab === 'lieferanten') {
-    if (!currentData) { el.innerHTML = emptyState(); return; }
-    let html = `
-      <div class="sec-title anim-in">⚡ Energielieferanten in ${currentData.region}</div>
-      <div class="card-grid">
-        ${currentData.liefer.map((l,i)=>`
-          <div class="card anim-in anim-d${i+1}">
-            <div class="badge-placeholder">DATEN FOLGEN</div>
-            <div class="card-name" style="font-size:1rem">⚡ ${l.name}</div>
-            <div class="card-sub">Typ: <span style="color:var(--text)">${l.typ}</span></div>
-            <div class="card-sub">Region: <span style="color:var(--text)">${l.reg}</span></div>
-            <div class="tarif-placeholder">Tarifvergleich &amp; Preise<br>werden noch ergänzt</div>
-          </div>
-        `).join('')}
-      </div>
-      <div class="verbrauch-panel anim-in anim-d4">
-        <div class="sec-title">Verbrauchsdaten (für künftigen Tarifvergleich)</div>
-        <div class="verbrauch-grid">
-          <div>
-            <label class="v-label">Stromverbrauch kWh/Jahr</label>
-            <input class="v-input" type="number" id="vStrom" value="3500">
-          </div>
-          <div>
-            <label class="v-label">Gasverbrauch kWh/Jahr</label>
-            <input class="v-input" type="number" id="vGas" value="15000">
-          </div>
-          <div>
-            <label class="v-label">Wohnfläche m²</label>
-            <input class="v-input" type="number" id="vFlaeche" value="120">
-          </div>
-        </div>
-      </div>`;
-    el.innerHTML = html;
-  }
-
-  // RECHNER TAB
-  else if (currentTab === 'rechner') {
-    let html = `
-      <div class="sec-title anim-in">🏠 Maßnahmen auswählen</div>
-      <div class="card-grid">
-        ${MASSNAHMEN.map((m,i)=>{
-          const sel = selectedMass.has(m.id);
-          return `
-          <div class="mass-card ${sel?'sel':''} anim-in anim-d${Math.min(i+1,4)}" onclick="toggleMass('${m.id}')">
-            <div class="mass-check">${sel?'✓':''}</div>
-            <div class="mass-icon">${m.icon}</div>
-            <div class="mass-name">${m.label}</div>
-            <div class="mass-detail">Kosten: <b>${m.kosten}</b></div>
-            <div class="mass-detail">Ersparnis/Jahr: <b class="g">~${fmt(m.spar)} €</b></div>
-            <div class="mass-detail">Förderung: <b class="y">${m.foerd}</b></div>
-            <div class="mass-detail">Amortisation: <b class="b">${m.amort}</b></div>
-          </div>`;
-        }).join('')}
-      </div>`;
-
-    if (selectedMass.size > 0) {
-      const total = [...selectedMass].reduce((s,id)=>{
-        const m=MASSNAHMEN.find(x=>x.id===id); return s+(m?m.spar:0);
-      }, 0);
-      const vStrom = parseInt(document.getElementById('vStrom')?.value) || 3500;
-      const vGas   = parseInt(document.getElementById('vGas')?.value)   || 15000;
-      const kostenVorher = Math.round(vStrom * 0.32 + vGas * 0.12);
-      const kostenNachher = Math.max(0, kostenVorher - total);
-
-      html += `
-      <div class="result-panel anim-in">
-        <div class="result-hero">
-          <div class="result-label">GESCHÄTZTE JÄHRLICHE ERSPARNIS</div>
-          <div class="result-big">~${fmt(total)} €</div>
-          <div class="result-sub">pro Jahr bei ${selectedMass.size} Maßnahme${selectedMass.size>1?'n':''}</div>
-        </div>
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="stat-val" style="color:var(--green)">~${fmt(total*20)} €</div>
-            <div class="stat-label">IN 20 JAHREN</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" style="color:var(--yellow)">~${fmt(Math.round(total/12))} €</div>
-            <div class="stat-label">PRO MONAT</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" style="color:var(--blue)">${selectedMass.size}</div>
-            <div class="stat-label">MASSNAHMEN</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" style="color:var(--orange)">~${fmt(kostenNachher)} €</div>
-            <div class="stat-label">KOSTEN DANACH/J.</div>
-          </div>
-        </div>
-        <div class="warn-box" style="margin-top:16px">
-          ⚠️ Alle Werte sind Schätzungen auf Basis von Durchschnittswerten.<br>
-          Exakte Berechnung erfolgt durch den Energieberater vor Ort.<br>
-          Daten für individuelle Tarife und Förderquoten werden noch ergänzt.
-        </div>
-      </div>`;
-    }
-    el.innerHTML = html;
-  }
-}
-
-function emptyState() {
-  return `
-    <div class="empty">
-      <div class="empty-icon">🏠</div>
-      <div class="empty-text">Postleitzahl oben eingeben</div>
-      <div class="empty-sub">Partner, Lieferanten und Sparpotenziale für Ihre Region</div>
-    </div>`;
-}
-
-// INIT
-render();
-document.getElementById('plz').focus();
+/* Einblenden beim Scrollen */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); }});
+},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>

@@ -1,70 +1,68 @@
-# Getting Started with Create React App
+# Extra7
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> Wissenschaft, Poesie und menschliche Höchstleistung — an einem Ort.
+> Science, poetry, and peak human performance — in one place.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Deutsch
 
-### `npm start`
+### Das technische Herzstück
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Im Zentrum der hier beschriebenen Arbeitsweise steht der **Carl Sagan Mode System Prompt**. Dieses Protokoll dient als eine Art Verschlüsselungsprotokoll für tiefes Denken und verpflichtet die künstliche Intelligenz — oder einen menschlichen Mentor — zu **absoluter intellektueller Treue**.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+🔗 [Carl Sagan Mode System Prompt](https://bit.ly/451dmTO)
 
-### `npm test`
+### Mitgliedschaft
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Mitglied dieser Community von *Synthesizern* zu werden, bedeutet mehr als eine finanzielle Transaktion:
 
-### `npm run build`
+- **Commitment zur Tiefe** — Die Mitgliedschaft ist ein Bekenntnis dazu, die Rolle des passiven Beobachters abzulegen.
+- **Kontinuierlicher Prozess** — Wie die Transformation der NASA-Kultur ist Mentaltraining kein einmaliges Ereignis, sondern ein ständiger Prozess der **Dateninfusion** und kalibrierten Reflexion.
+- **Exklusiver Zugang** — Monatlicher Zugang zu den tiefsten Analysen (**Saganpads**) und zu neuesten Erkenntnissen über Phänomene wie den interstellaren Besucher 3I/ATLAS oder neue **Hypnose-Protokolle**.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Ziel
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Eine neue Ära des Verstehens fördern, in der Wissenschaft, Poesie und menschliche Höchstleistung miteinander verschmelzen. Es geht darum, nicht nur Kunde zu sein, sondern Förderer dieser radikalen Erkundung des eigenen Geistes.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+> Bleiben Sie wachsam, bleiben Sie sicher — und bereiten Sie sich auf die nächste Stufe der Dateninfusion vor.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## English
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### The technical heart
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+At the centre of the working method described here sits the **Carl Sagan Mode System Prompt**. This protocol serves as a kind of encryption protocol for deep thinking, committing the artificial intelligence — or a human mentor — to **absolute intellectual fidelity**.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+🔗 [Carl Sagan Mode System Prompt](https://bit.ly/451dmTO)
 
-## Learn More
+### Membership
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Becoming a member of this community of *synthesizers* means more than a financial transaction:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Commitment to depth** — Membership is a pledge to shed the role of the passive observer.
+- **A continuous process** — Like the transformation of NASA's culture, mental training is not a one-time event but an ongoing process of **data infusion** and calibrated reflection.
+- **Exclusive access** — Monthly access to the deepest analyses (**Saganpads**) and to the latest insights into phenomena such as the interstellar visitor 3I/ATLAS or new **hypnosis protocols**.
 
-### Code Splitting
+### Purpose
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+To foster a new era of understanding in which science, poetry, and peak human performance merge into one. It's about being not merely a customer, but a patron of this radical exploration of one's own mind.
 
-### Analyzing the Bundle Size
+> Stay alert, stay safe — and prepare for the next stage of data infusion.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## Struktur / Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```
+Extra7/
+├── README.md
+├── prompts/          # Carl Sagan Mode & weitere System Prompts
+├── saganpads/        # Monatliche Tiefenanalysen
+└── protokolle/       # Hypnose- und Mentaltraining-Protokolle
+```
 
-### Advanced Configuration
+## Lizenz / License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+TBD
